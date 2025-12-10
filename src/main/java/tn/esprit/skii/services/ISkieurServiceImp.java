@@ -72,8 +72,8 @@ public class ISkieurServiceImp implements ISkieurService{
         return skieurRepository.save(skieur);
     }
 
-//    @Override
-//    public List<Skieur> retrieveSkiersBySubscriptionType(TypeAbonnement typeAbonnement) {
-//
-//    }
+    @Override
+    public List<Skieur> retrieveSkiersBySubscriptionType(TypeAbonnement typeAbonnement) {
+        return skieurRepository.retrieveSkiersBySubscriptionType(typeAbonnement);
+    }
 }

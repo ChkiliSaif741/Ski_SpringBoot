@@ -30,6 +30,6 @@ public class Cours {
     private int creneau;
 
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "cours")
+    @OneToMany(mappedBy = "cours")
     private Set<Inscription> inscriptionSet;
 }

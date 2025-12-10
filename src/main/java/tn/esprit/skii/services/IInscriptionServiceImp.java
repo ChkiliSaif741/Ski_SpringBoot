@@ -63,4 +63,17 @@ public class IInscriptionServiceImp implements IInscriptionService {
         coursRepository.save(cours);
         return  inscriptionRepository.save(inscription);
     }
+
+    @Override
+    public Inscription addRegistrationAndAssignToSkierAndCourse(Inscription inscription, Long numSkieur, Long numCours) {
+        Skieur skieur = skieurRepository.findById(numSkieur).get();
+        inscription.setSkieur(skieur);
+        skieur.getInscriptionSet().add(inscription);
+        skieurRepository.save(skieur);
+        Cours cours = coursRepository.findById(numCours).get();
+        inscription.setCours(cours);
+        cours.getInscriptionSet().add(inscription);
+        coursRepository.save(cours);
+        return  inscriptionRepository.save(inscription);
+    }
 }

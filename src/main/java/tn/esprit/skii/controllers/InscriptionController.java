@@ -51,4 +51,9 @@ public class InscriptionController {
     public Inscription assignRegistrationToCourse(@PathVariable Long numInscription,@PathVariable Long numCours) {
         return inscriptionServiceImp.assignRegistrationToCourse(numInscription, numCours);
     }
+
+    @PostMapping("addRegistrationAndAssignToSkierAndCourse/{numSkieur}/{numCours}")
+    Inscription addRegistrationAndAssignToSkierAndCourse(@RequestBody Inscription inscription,@PathVariable Long numSkieur,@PathVariable Long numCours){
+        return inscriptionServiceImp.addRegistrationAndAssignToSkierAndCourse(inscription, numSkieur, numCours);
+    }
 }

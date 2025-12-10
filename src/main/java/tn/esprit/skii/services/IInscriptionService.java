@@ -12,4 +12,5 @@ public interface IInscriptionService {
     List<Inscription> findAllInscriptions();
     Inscription addRegistrationAndAssignToSkier(Inscription inscription, Long numSkieur);
     Inscription assignRegistrationToCourse(Long numInscription, Long numCours);
+    Inscription addRegistrationAndAssignToSkierAndCourse(Inscription inscription, Long numSkieur, Long numCours);
 }

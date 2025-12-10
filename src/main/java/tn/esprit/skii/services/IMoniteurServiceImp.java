@@ -3,12 +3,15 @@ package tn.esprit.skii.services;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.skii.entities.Cours;
+import tn.esprit.skii.entities.Inscription;
 import tn.esprit.skii.entities.Moniteur;
+import tn.esprit.skii.entities.Support;
 import tn.esprit.skii.repositories.CoursRepository;
 import tn.esprit.skii.repositories.MoniteurRepository;
 
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class IMoniteurServiceImp implements IMoniteurService {
@@ -49,5 +52,12 @@ public class IMoniteurServiceImp implements IMoniteurService {
         Cours cours = coursRepository.findById(numCours).get();
         moniteur.setCoursSet(Set.of(cours));
         return moniteurRepository.save(moniteur);
+    }
+
+    @Override
+    public List<Integer> numWeeksCourseOfInstructorBySupport(Long numInstructor, Support support) {
+        Moniteur moniteur = findMoniteurById(numInstructor);
+        Set<Cours> coursSet = moniteur.getCoursSet().stream().filter(c->c.getSupport()==support).collect(Collectors.toSet());
+        return coursSet.stream().map(c->c.getInscriptionSet().stream().map(Inscription::getNumSemaine).reduce(Integer::sum).get()).toList();
     }
 }

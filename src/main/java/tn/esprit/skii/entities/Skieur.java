@@ -31,7 +31,7 @@ public class Skieur {
     @OneToOne
     private Abonnement abonnement;
 
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "skieur")
+    @OneToMany(mappedBy = "skieur")
     private Set<Inscription> inscriptionSet;
 
     @ManyToMany(cascade = CascadeType.ALL)

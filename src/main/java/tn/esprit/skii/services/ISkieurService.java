@@ -13,5 +13,5 @@ public interface ISkieurService {
     List<Skieur> findAllSkieurs();
     Skieur assignSkierToPiste(Long numSkieur, Long numPiste);
     Skieur addSkierAndAssignToCourse(Skieur skieur, Long numCours);
-    //List<Skieur> retrieveSkiersBySubscriptionType(TypeAbonnement typeAbonnement);
+    List<Skieur> retrieveSkiersBySubscriptionType(TypeAbonnement typeAbonnement);
 }

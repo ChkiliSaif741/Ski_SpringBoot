@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.skii.entities.Skieur;
+import tn.esprit.skii.entities.TypeAbonnement;
 import tn.esprit.skii.services.ISkieurServiceImp;
 
 import java.util.List;
@@ -48,5 +49,10 @@ public class SkieurController {
     @PostMapping("addSkierAndAssignToCourse/{numCours}")
     public Skieur addSkierAndAssignToCourse(@RequestBody Skieur skieur, @PathVariable Long numCours) {
         return skieurServiceImp.addSkierAndAssignToCourse(skieur,numCours);
+    }
+
+    @GetMapping("retrieveSkiersBySubscriptionType/{typeAbonnement}")
+    List<Skieur> retrieveSkiersBySubscriptionType(@PathVariable TypeAbonnement typeAbonnement){
+        return skieurServiceImp.retrieveSkiersBySubscriptionType(typeAbonnement);
     }
 }
