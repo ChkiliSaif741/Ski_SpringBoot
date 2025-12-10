@@ -21,6 +21,7 @@ public class Piste {
 
     private String nomPiste;
 
+    @Enumerated(EnumType.STRING)
     private Couleur couleur;
 
     private int longueur;

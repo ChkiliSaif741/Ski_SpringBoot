@@ -21,8 +21,10 @@ public class Cours {
 
     private int niveau;
 
+    @Enumerated(EnumType.STRING)
     private TypeCours typeCours;
 
+    @Enumerated(EnumType.STRING)
     private Support support;
 
     private Float prix;
